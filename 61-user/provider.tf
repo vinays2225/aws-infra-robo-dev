@@ -11,7 +11,7 @@ terraform{
       key = "user.tfstate"
       region = "us-east-1"
       encrypt = true
-      use_locking = true
+      use_lockfile = true
     }
 }
 
