@@ -2,7 +2,7 @@ resource "aws_instance" "main" {
   instance_type = "t3.micro"
   ami = local.local_ami
   vpc_security_group_ids = [local.frontend_sg_id]
-  subnet_id = local.subnet_private_id[0] 
+  subnet_id = local.private_subnet_id
 
   tags = merge(local.common_tags,
   {
@@ -58,7 +58,7 @@ resource "aws_ami_from_instance" "main" {
 
 resource "aws_lb_target_group" "main" {
   name        = "${local.common_name}-frontend"
-  port        = 8080
+  port        = 80
   protocol    = "HTTP"
   vpc_id      = local.vpc_id
   deregistration_delay = 10
@@ -69,7 +69,7 @@ resource "aws_lb_target_group" "main" {
     interval = 10
     matcher = "200-299"
     path = "/health"
-    port = 8080
+    port = 80
     protocol = "HTTP"
     timeout = 5
     unhealthy_threshold = 2
