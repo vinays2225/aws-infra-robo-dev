@@ -105,7 +105,6 @@ resource "aws_launch_template" "main" {
 }
 
 resource "aws_autoscaling_group" "main" {
-  availability_zones        = ["us-east-1a"]
   name                      = "${local.common_name}-catalogue"
   max_size                  = 5
   min_size                  = 1
@@ -119,7 +118,7 @@ resource "aws_autoscaling_group" "main" {
     version = "$Latest"
   }
 
-  vpc_zone_identifier = local.private_subnet
+  vpc_zone_identifier = local.private_subnet_id
   target_group_arns = [aws_lb_target_group.main.arn]
 
 
