@@ -7,7 +7,7 @@ terraform {
     }
 
     backend "s3"{
-        bucket = "robo-dev-terraform-state"
+        bucket = "tfvars-demo-dev"
         key    = "frontend-lb-terraform.tfstate"
         region = "us-east-1"
         encrypt = true
