@@ -32,7 +32,7 @@ resource "terraform_data" "main" {
     provisioner "remote-exec" {
       inline = [ 
         "chmod +x /tmp/bootstrap.sh",
-        "sudo sh /tmp/bootstrap.sh cart ${var.var.environment}"
+        "sudo sh /tmp/bootstrap.sh cart ${var.environment}"
        ]
     }
 }
