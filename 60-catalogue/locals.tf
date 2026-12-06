@@ -1,6 +1,6 @@
 locals {
   common_name="${var.project}-${var.environment}"
-  ami = data.aws_ami.joindevops.value
+  ami = data.aws_ami.joindevops.id
   private_subnet = split("'",data.aws_ssm_parameter.subnet_private_id.value)
   catalogue_sgid = data.aws_ssm_parameter.catalogue_sg_id.value
   vpc_id = data.aws_ssm_parameter.vpc_id.value
