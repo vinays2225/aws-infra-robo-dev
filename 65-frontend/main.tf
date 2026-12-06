@@ -105,7 +105,6 @@ resource "aws_launch_template" "main" {
 }
 
 resource "aws_autoscaling_group" "main" {
-  availability_zones        = ["us-east-1a"]
   name                      = "${local.common_name}-frontend"
   max_size                  = 5
   min_size                  = 1
