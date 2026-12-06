@@ -1,4 +1,4 @@
-resource "aws_ssm_parameter" "" {
+resource "aws_ssm_parameter" "backend_lb_listener_http_arn" {
   
   name      = "/${var.project}/${var.environment}/backend_lb_listener_http_arn"
   type      = "String"
