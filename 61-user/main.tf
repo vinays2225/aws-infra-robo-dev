@@ -1,7 +1,7 @@
 resource "aws_instance" "main" {
   ami           = local.local_ami
   instance_type = "t3.micro"
-    vpc_security_group_ids = [locals.user_sgid]
+    vpc_security_group_ids = [locals.user_sg_id]
     subnet_id              = locals.subnet_private_id[0]
 
   tags = merge(local.common_tags, {
@@ -57,7 +57,7 @@ resource "aws_lb_target_group" "main_alb_tg" {
   name        = "${local.common_name}-user-alb-tg"
   port        = 80
   protocol    = "HTTP"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = local.vpc_id
   target_type = "instance" # Options: "instance", "ip", or "lambda"
 
   health_check {
@@ -79,7 +79,7 @@ resource "aws_launch_template" "launch_template" {
   instance_initiated_shutdown_behavior = "terminate"
   instance_type = "t3.micro"
   update_default_version = true
-  vpc_security_group_ids = [local.user_sgid]
+  vpc_security_group_ids = [local.user_sg_id]
 
 
 
@@ -164,7 +164,7 @@ resource "aws_lb_listener_rule" "main" {
 
   action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.main.arn
+    target_group_arn = aws_lb_target_group.main_alb_tg.arn
   }
 
   condition {

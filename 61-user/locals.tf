@@ -6,9 +6,10 @@ locals {
     Terraform   = "true"
   }
 
-  user_sgid = data.aws_ssm_parameter.user_sg_id.value
+  user_sg_id = data.aws_ssm_parameter.user_sg_id.value
   subnet_private_id = split(",", data.aws_ssm_parameter.subnet_private_id.value)
   local_ami = data.aws_ami.joindevops.id
   backend_arn = data.aws_ssm_parameter.backend_arn.value
+  vpc_id = data.aws_ssm_parameter.vpc_id.value
 
 }
