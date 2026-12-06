@@ -2,7 +2,7 @@ resource "aws_lb" "forntend_lb" {
   name               = "${local.common_name}"
   internal           = false
   load_balancer_type = "application"
-  security_groups    = [aws_security_group.frontend_alb_sg.id]
+  security_groups    = [local.frontend_alb_sg_id]
   subnets            = local.subnet_public_id
 
   enable_deletion_protection = true
