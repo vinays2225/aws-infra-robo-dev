@@ -2,7 +2,7 @@ resource "aws_instance" "main" {
   instance_type = "t3.micro"
   ami = local.ami
   vpc_security_group_ids = [local.catalogue_sgid]
-  subnet_id = local.private_subnet[0] 
+  subnet_id = local.private_subnet_id
 
   tags = merge(local.common_tags,
   {
@@ -118,7 +118,7 @@ resource "aws_autoscaling_group" "main" {
     version = "$Latest"
   }
 
-  vpc_zone_identifier = local.private_subnet_id
+  vpc_zone_identifier = local.private_subnet
   target_group_arns = [aws_lb_target_group.main.arn]
 
 
