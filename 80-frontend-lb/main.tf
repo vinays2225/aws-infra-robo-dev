@@ -16,7 +16,7 @@ resource "aws_lb" "forntend_lb" {
 
 
 resource "aws_lb_listener" "frontend-lb-listener" {
-  load_balancer_arn = aws_lb.frontend-lb.arn
+  load_balancer_arn = aws_lb.frontend_lb.arn
   port              = "443"
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
@@ -39,8 +39,8 @@ resource "aws_route53_record" "frontend-alb" {
   type    = "A"
 
   alias {
-    name                   = aws_lb.frontend-alb.dns_name
-    zone_id                = aws_lb.frontend-alb.zone_id
+    name                   = aws_lb.frontend_lb.dns_name
+    zone_id                = aws_lb.frontend_lb.zone_id
     evaluate_target_health = true
   }
 
