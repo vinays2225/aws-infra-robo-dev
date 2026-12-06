@@ -1,4 +1,4 @@
-resource "aws_lb" "forntend_lb" {
+resource "aws_lb" "frontend_lb" {
   name               = "${local.common_name}"
   internal           = false
   load_balancer_type = "application"
