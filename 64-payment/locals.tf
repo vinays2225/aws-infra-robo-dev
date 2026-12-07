@@ -6,7 +6,7 @@ locals {
     Terraform   = "true"
   }
 
-    frontend_sgid = data.aws_ssm_parameter.frontend_sg_id.value
+    payment_sgid = data.aws_ssm_parameter.payment_sg_id.value
     subnet_private_id = split(",", data.aws_ssm_parameter.subnet_private_id.value)
     local_ami = data.aws_ami.joindevops.id
     backend_arn = data.aws_ssm_parameter.backend_arn.value

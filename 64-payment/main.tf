@@ -1,12 +1,12 @@
 resource "aws_instance" "main" {
   instance_type = "t3.micro"
   ami = local.local_ami
-  vpc_security_group_ids = [local.frontend_sgid]
-  subnet_id = local.private_subnet[0] 
+  vpc_security_group_ids = [local.payment_sgid]
+  subnet_id = local.subnet_private_id[0] 
 
   tags = merge(local.common_tags,
   {
-    Name="${local.common_name}-frontend"
+    Name="${local.common_name}-payment"
   })
 }
 
@@ -32,7 +32,7 @@ resource "terraform_data" "main" {
     provisioner "remote-exec" {
       inline = [ 
         "chmod +x /tmp/bootstrap.sh",
-        "sudo sh /tmp/bootstrap.sh frontend ${var.environment}"
+        "sudo sh /tmp/bootstrap.sh payment ${var.environment}"
        ]
     }
 }
@@ -45,19 +45,19 @@ resource "aws_ec2_instance_state" "main" {
 }
 
 resource "aws_ami_from_instance" "main" {
-  name               = "${local.common_name}-frontend-${var.app_version}-${aws_instance.main.id}"
+  name               = "${local.common_name}-payment-${var.app_version}-${aws_instance.main.id}"
   source_instance_id = aws_ec2_instance_state.main.id
 
   depends_on = [ aws_ec2_instance_state.main ]
 
   tags = merge(local.common_tags,
   {
-    Name="${local.common_name}-frontend"
+    Name="${local.common_name}-payment"
   })
 }
 
 resource "aws_lb_target_group" "main" {
-  name        = "${local.common_name}-frontend"
+  name        = "${local.common_name}-payment"
   port        = 8080
   protocol    = "HTTP"
   vpc_id      = local.vpc_id
@@ -78,11 +78,11 @@ resource "aws_lb_target_group" "main" {
 
 
 resource "aws_launch_template" "main" {
-  name = "${local.common_name}-frontend"
+  name = "${local.common_name}-payment"
   image_id = aws_ami_from_instance.main.id
   instance_initiated_shutdown_behavior = "terminate"
   instance_type = "t3.micro"
-  vpc_security_group_ids = [local.frontend_sgid]
+  vpc_security_group_ids = [local.payment_sgid]
   update_default_version = true
 
   tag_specifications {
@@ -90,7 +90,7 @@ resource "aws_launch_template" "main" {
 
     tags = merge(local.common_tags,
     {
-        Name="${local.common_name}-frontend"
+        Name="${local.common_name}-payment"
     })
   }
 
@@ -99,14 +99,13 @@ resource "aws_launch_template" "main" {
 
     tags = merge(local.common_tags,
     {
-        Name="${local.common_name}-frontend"
+        Name="${local.common_name}-payment"
     })
   }
 }
 
 resource "aws_autoscaling_group" "main" {
-  availability_zones        = ["us-east-1a"]
-  name                      = "${local.common_name}-frontend"
+  name                      = "${local.common_name}-payment"
   max_size                  = 5
   min_size                  = 1
   health_check_grace_period = 120
@@ -136,7 +135,7 @@ resource "aws_autoscaling_group" "main" {
    for_each = merge(
       local.common_tags,
       {
-        Name = "${local.common_name}-frontend"
+        Name = "${local.common_name}-payment"
       }
     )
     content {
@@ -155,7 +154,7 @@ resource "aws_autoscaling_group" "main" {
 
 resource "aws_autoscaling_policy" "main" {
   autoscaling_group_name = aws_autoscaling_group.main.name
-  name                   = "${local.common_name}-frontend"
+  name                   = "${local.common_name}-payment"
   policy_type            = "TargetTrackingScaling"
 
     target_tracking_configuration {
@@ -179,12 +178,12 @@ resource "aws_lb_listener_rule" "main" {
 
   condition {
     host_header {
-      values = ["frontend.backend-alb-${var.environment}.${var.domain_name}"]
+      values = ["payment.backend-alb-${var.environment}.${var.domain_name}"]
     }
   }
 }
 
-resource "terraform_data" "frontend-delete-instance" {
+resource "terraform_data" "payment-delete-instance" {
   
   triggers_replace = [
     aws_instance.main.id
