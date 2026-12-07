@@ -2,7 +2,7 @@ resource "aws_instance" "main" {
   instance_type = "t3.micro"
   ami = local.local_ami
   vpc_security_group_ids = [local.cart_sgid]
-  subnet_id = local.private_subnet[0] 
+  subnet_id = local.subnet_private_id[0] 
 
   tags = merge(local.common_tags,
   {
