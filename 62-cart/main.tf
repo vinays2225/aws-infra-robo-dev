@@ -170,7 +170,7 @@ resource "aws_autoscaling_policy" "main" {
 
 resource "aws_lb_listener_rule" "main" {
   listener_arn = local.backend_arn
-  priority     = 20
+  priority     = 22
 
   action {
     type             = "forward"
