@@ -111,7 +111,7 @@ resource "aws_autoscaling_group" "main" {
   desired_capacity          = 1
   force_delete              = true
   vpc_zone_identifier       = local.subnet_private_id
-  target_group_arns         = aws_lb_target_group.main_alb_tg.arn
+  target_group_arns         = [aws_lb_target_group.main_alb_tg.arn]
 
    launch_template {
      id = aws_launch_template.launch_template.id
