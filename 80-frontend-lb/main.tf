@@ -5,7 +5,7 @@ resource "aws_lb" "frontend_lb" {
   security_groups    = [local.frontend_alb_sg_id]
   subnets            = local.subnet_public_id
 
-  enable_deletion_protection = true
+  enable_deletion_protection = false
 
   
 

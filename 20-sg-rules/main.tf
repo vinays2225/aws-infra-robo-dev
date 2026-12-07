@@ -203,6 +203,45 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
   referenced_security_group_id = local.frontend_sg_id
 }
 
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_catalogue" {
+  security_group_id            = local.backend_alb_sg_id
+  from_port                    = 80
+  ip_protocol                  = "tcp"
+  to_port                      = 80
+  referenced_security_group_id = local.catalogue_sg_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_user" {
+  security_group_id            = local.backend_alb_sg_id
+  from_port                    = 80
+  ip_protocol                  = "tcp"
+  to_port                      = 80
+  referenced_security_group_id = local.user_sg_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_cart" {
+  security_group_id            = local.backend_alb_sg_id
+  from_port                    = 80
+  ip_protocol                  = "tcp"
+  to_port                      = 80
+  referenced_security_group_id = local.cart_sg_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_shipping" {
+  security_group_id            = local.backend_alb_sg_id
+  from_port                    = 80
+  ip_protocol                  = "tcp"
+  to_port                      = 80
+  referenced_security_group_id = local.shipping_sg_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_payment" {
+  security_group_id            = local.backend_alb_sg_id
+  from_port                    = 80
+  ip_protocol                  = "tcp"
+  to_port                      = 80
+  referenced_security_group_id = local.payment_sg_id
+}
 
 resource "aws_vpc_security_group_ingress_rule" "backend_alb_vpn" {
   security_group_id            = local.backend_alb_sg_id
