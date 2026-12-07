@@ -150,7 +150,7 @@ resource "aws_vpc_security_group_ingress_rule" "user-payment" {
   referenced_security_group_id = local.payment_sg_id
 }
 
-resource "aws_vpc_security_group_ingress_rule" "user-fornt_alb" {
+resource "aws_vpc_security_group_ingress_rule" "user-backend_alb_sg_id" {
   security_group_id            = local.user_sg_id
   from_port                    = 8080
   ip_protocol                  = "tcp"
@@ -169,7 +169,7 @@ resource "aws_vpc_security_group_ingress_rule" "shipping_bastion" {
 
 
 
-resource "aws_vpc_security_group_ingress_rule" "shipping-fornt_alb" {
+resource "aws_vpc_security_group_ingress_rule" "shipping-backend_alb_sg_id" {
   security_group_id            = local.shipping_sg_id
   from_port                    = 8080
   ip_protocol                  = "tcp"
@@ -187,7 +187,7 @@ resource "aws_vpc_security_group_ingress_rule" "payment_bastion" {
 
 
 
-resource "aws_vpc_security_group_ingress_rule" "payment-fornt_alb" {
+resource "aws_vpc_security_group_ingress_rule" "payment-backend_alb_sg_id" {
   security_group_id            = local.payment_sg_id
   from_port                    = 8080
   ip_protocol                  = "tcp"
