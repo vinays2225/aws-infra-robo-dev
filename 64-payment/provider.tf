@@ -8,7 +8,7 @@ terraform {
 
   backend "s3" {
     bucket         = "tfvars-demo-dev"
-    key            = "shipping.tfstate"
+    key            = "payment.tfstate"
     region         = "us-east-1"
     encrypt        = true
     use_lockfile = true
