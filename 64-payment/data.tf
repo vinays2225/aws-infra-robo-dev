@@ -15,7 +15,7 @@ data "aws_ami" "joindevops" {
 
 }
 
-data "aws_ssm_parameter" "payment_sgid" {
+data "aws_ssm_parameter" "payment_sg_id" {
   name = "/${var.project}/${var.environment}/payment_sg_id"
 }
 
