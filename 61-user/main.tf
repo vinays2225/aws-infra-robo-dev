@@ -1,8 +1,8 @@
 resource "aws_instance" "main" {
   ami           = local.local_ami
   instance_type = "t3.micro"
-    vpc_security_group_ids = [locals.user_sg_id]
-    subnet_id              = locals.subnet_private_id[0]
+    vpc_security_group_ids = [local.user_sg_id]
+    subnet_id              = local.subnet_private_id[0]
 
   tags = merge(local.common_tags, {
     Name = "${local.common_name}-user"
